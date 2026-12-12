@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Evergreen</title>
+<meta name="claude:search" content="Evergreen is a Christmas-themed web hub with a home screen showing a big clock, a Christmas countdown and a search bar that opens a proxy. Tabs: Home, Games, Proxy, Music, Movies and Settings. It has Snake, 2048 and Sleigh Hop games, browser-style proxy tabs powered by Scramjet, and a local music player. Looks like bold pine green with cranberry plaid, gold accents, falling snow and string lights; similar to an unblocked games portal.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Bricolage+Grotesque:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#e9f2f7;--surface:#fff;--ink:#12301f;--text:#10281d;--muted:#4b6a5a;--accent:#c1272d;--on-accent:#fff;--gold:#f2b81c;--on-gold:#1a1204;--snow:#9bb8c9;--tree:#1f7a4d;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c2f22;--surface:#12402e;--ink:#04140c;--text:#fdf6e3;--muted:#b6d1c1;--accent:#e63946;--gold:#ffd166;--snow:#fff;--tree:#2fbf71;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c2f22;--surface:#12402e;--ink:#04140c;--text:#fdf6e3;--muted:#b6d1c1;--accent:#e63946;--gold:#ffd166;--snow:#fff;--tree:#2fbf71;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font:400 16px/1.5 "Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;display:grid;grid-template-columns:220px 1fr}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.rail{position:sticky;top:0;align-self:start;height:100vh;padding:22px 16px 0;border-right:4px solid var(--ink);display:flex;flex-direction:column;gap:10px;overflow:hidden;z-index:2;
+background:repeating-linear-gradient(0deg,rgba(0,0,0,.38) 0 14px,transparent 14px 28px),repeating-linear-gradient(90deg,rgba(0,0,0,.38) 0 14px,transparent 14px 28px),#b3202c}
+.brand{margin:0 0 8px;padding:10px 12px;background:var(--surface);border:3px solid var(--ink);border-radius:12px;box-shadow:4px 4px 0 var(--ink);font:400 24px/1 "Bowlby One","Arial Black",Impact,sans-serif;display:flex;align-items:center;gap:8px}
+.brand svg{width:26px;height:26px;flex:none}
+.rail a{display:block;padding:11px 14px;border-radius:12px;border:3px solid var(--ink);background:var(--surface);color:var(--text);text-decoration:none;font-weight:800;box-shadow:3px 3px 0 var(--ink)}
+.rail a:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.rail a[aria-current="page"]{background:var(--gold);color:var(--on-gold)}
+.tree{margin:auto auto -6px;width:130px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+main{position:relative;z-index:1;padding:36px clamp(18px,4vw,48px) 48px;max-width:980px;width:100%}
+.lights{height:30px;margin:-36px calc(-1*clamp(18px,4vw,48px)) 26px;background:
+radial-gradient(circle at 15px 16px,#e63946 0 6px,transparent 7px),radial-gradient(circle at 45px 16px,#ffd166 0 6px,transparent 7px),radial-gradient(circle at 75px 16px,#2fbf71 0 6px,transparent 7px),radial-gradient(circle at 105px 16px,#4cc9f0 0 6px,transparent 7px),
+linear-gradient(var(--ink),var(--ink));background-size:120px 30px,120px 30px,120px 30px,120px 30px,100% 3px;background-position:0 0,0 0,0 0,0 0,0 7px;background-repeat:repeat-x}
+h1,h2,.display{font-family:"Bowlby One","Arial Black",Impact,sans-serif;font-weight:400;letter-spacing:.01em}
+h1{font-size:40px;line-height:1.05;margin:0 0 8px}
+h2{font-size:22px;margin:30px 0 12px}
+.sub{color:var(--muted);margin:0 0 22px;max-width:60ch;font-weight:600}
+.view[hidden],.gpanel[hidden],[hidden].field{display:none}
+button,.btn{font:inherit;font-weight:800;padding:10px 18px;border-radius:12px;border:3px solid var(--ink);background:var(--surface);color:var(--text);cursor:pointer;text-decoration:none;display:inline-block;box-shadow:3px 3px 0 var(--ink)}
+button:active,.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+button.primary,.btn.primary{background:var(--accent);color:var(--on-accent)}
+input[type=text],input[type=url],select{font:inherit;font-weight:600;padding:11px 13px;border-radius:12px;border:3px solid var(--ink);background:var(--surface);color:var(--text);min-width:0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row input[type=text],.row input[type=url]{flex:1 1 200px}
+.panel{background:var(--surface);border:3px solid var(--ink);border-radius:16px;padding:20px;box-shadow:6px 6px 0 var(--ink)}
+.hero{text-align:center;padding:2vh 0 10px}
+.greet{font-weight:800;font-size:20px;margin:0;color:var(--gold)}
+.clock{font:400 clamp(76px,15vw,160px)/1 "Bowlby One","Arial Black",Impact,sans-serif;letter-spacing:-.02em;text-shadow:6px 6px 0 var(--accent);margin:6px 0 0;font-variant-numeric:tabular-nums}
+.ampm{font-size:.28em;letter-spacing:.02em;margin-left:.15em;text-shadow:3px 3px 0 var(--accent)}
+.date{font-weight:800;font-size:20px;margin:10px 0 2px}
+.count{display:inline-block;margin:8px 0 0;padding:6px 14px;border:3px solid var(--ink);border-radius:999px;background:var(--gold);color:var(--on-gold);font-weight:800;box-shadow:3px 3px 0 var(--ink)}
+.search{display:flex;max-width:660px;margin:30px auto 0;border:4px solid var(--ink);border-radius:18px;background:var(--surface);box-shadow:7px 7px 0 var(--gold);overflow:hidden}
+.search:focus-within{outline:3px solid var(--gold);outline-offset:4px}
+.search input{flex:1;border:0;background:none;color:var(--text);font:700 20px/1 "Bricolage Grotesque",system-ui,sans-serif;padding:22px;min-width:0;border-radius:0}
+.search input:focus-visible{outline:none}
+.search button{border:0;border-left:4px solid var(--ink);border-radius:0;background:var(--accent);color:var(--on-accent);font-size:18px;padding:0 28px;box-shadow:none}
+.quick{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.quick a{padding:14px 24px;font-size:18px}
+.gtabs{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.gtabs button[aria-pressed="true"]{background:var(--gold);color:var(--on-gold)}
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:14px}
+.tile{display:block;padding:16px;border:3px solid var(--ink);border-radius:14px;background:var(--surface);color:var(--text);text-decoration:none;font-weight:800;overflow-wrap:anywhere;box-shadow:4px 4px 0 var(--ink)}
+.tile small{display:block;color:var(--muted);font-weight:600}
+canvas.g{width:100%;max-width:320px;border:3px solid var(--ink);border-radius:14px;display:block;margin:14px 0;background:var(--bg);touch-action:none}
+.pad{display:grid;grid-template-columns:repeat(3,54px);gap:8px;margin-top:10px}
+.pad button{padding:10px 0}.pad .u{grid-column:2}.pad .l{grid-column:1;grid-row:2}.pad .d{grid-column:2;grid-row:2}.pad .r{grid-column:3;grid-row:2}
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:320px;aspect-ratio:1;margin:14px 0;touch-action:none}
+.cell{display:grid;place-items:center;border-radius:10px;font:400 22px "Bowlby One","Arial Black",sans-serif;border:3px solid var(--ink);background:color-mix(in srgb,var(--accent) calc(var(--n)*8%),var(--surface))}
+.cell[data-hi]{color:var(--on-accent)}
+.ptabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.ptab{display:flex;border:3px solid var(--ink);border-radius:12px;background:var(--surface);overflow:hidden;box-shadow:3px 3px 0 var(--ink)}
+.ptab button{border:0;border-radius:0;background:none;padding:7px 12px;box-shadow:none}
+.ptab[aria-current="true"]{background:var(--gold);color:var(--on-gold)}.ptab[aria-current="true"] button{color:var(--on-gold)}
+.ptabs>button{padding:7px 14px}
+.pf{width:100%;height:72vh;min-height:340px;border:3px solid var(--ink);border-radius:14px;background:#fff;box-shadow:6px 6px 0 var(--ink)}
+.note{color:var(--muted);font-size:14px;font-weight:600}
+.list{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.list button{width:100%;text-align:left;font-weight:600}
+.list button[aria-current="true"]{background:var(--gold);color:var(--on-gold);font-weight:800}
+audio{width:100%;margin-top:14px}
+.swatches{display:flex;gap:12px}
+.swatches button{width:38px;height:38px;padding:0;border-radius:50%}
+.swatches button[aria-pressed="true"]{outline:3px solid var(--gold);outline-offset:3px}
+.field{display:grid;gap:6px;margin-bottom:20px;max-width:360px}
+.field label,.field .lab{font-weight:800}
+.empty{text-align:center;padding:48px 18px;color:var(--muted);font-weight:600}
+@media (max-width:720px){
+body{display:block;padding-bottom:78px}
+.rail{position:fixed;top:auto;bottom:0;left:0;right:0;height:auto;flex-direction:row;justify-content:space-around;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));border-right:0;border-top:4px solid var(--ink);gap:4px}
+.brand,.tree{display:none}
+.rail a{padding:8px 2px;font-size:12px;text-align:center;flex:1;box-shadow:2px 2px 0 var(--ink)}
+main{padding-top:36px}
+h1{font-size:32px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<nav class="rail" aria-label="Main">
+<p class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l6 9h-3l5 8H4l5-8H6z" fill="#2fbf71" stroke="#04140c" stroke-width="1.6" stroke-linejoin="round"/></svg>Evergreen</p>
+<a href="#home" data-v="home">Home</a>
+<a href="#games" data-v="games">Games</a>
+<a href="#proxy" data-v="proxy">Proxy</a>
+<a href="#music" data-v="music">Music</a>
+<a href="#movies" data-v="movies">Movies</a>
+<a href="#prefs" data-v="prefs">Settings</a>
+<svg class="tree" viewBox="0 0 130 150" aria-hidden="true" stroke="#04140c" stroke-width="3" stroke-linejoin="round">
+<path d="M65 6l8 16 17 2-12 12 3 17-16-8-16 8 3-17L40 24l17-2z" fill="#ffd166"/>
+<path d="M65 30l34 44H31z" fill="var(--tree)"/><path d="M65 55l44 52H21z" fill="var(--tree)"/><path d="M65 82l54 52H11z" fill="var(--tree)"/>
+<rect x="53" y="134" width="24" height="16" fill="#7a4a21"/>
+<circle cx="58" cy="62" r="5" fill="#e63946"/><circle cx="76" cy="88" r="5" fill="#ffd166"/><circle cx="44" cy="100" r="5" fill="#4cc9f0"/><circle cx="82" cy="118" r="5" fill="#e63946"/><circle cx="52" cy="124" r="5" fill="#ffd166"/></svg>
+</nav>
+<main>
+<div class="lights" aria-hidden="true"></div>
+
+<section class="view" id="v-home" hidden>
+<div class="hero">
+<p class="greet" id="greet">Hello</p>
+<div class="clock" aria-live="off"><span id="clock">--:--</span><span class="ampm" id="ampm"></span></div>
+<p class="date" id="date"></p>
+<span class="count" id="xmas"></span>
+<form class="search" id="homeSearch" role="search">
+<input type="text" id="hQ" placeholder="Search or enter an address" aria-label="Search or enter an address" autocomplete="off">
+<button>Search</button>
+</form>
+<p class="note" id="hMsg" role="status" style="margin-top:14px"></p>
+<div class="quick"><a class="btn primary" href="#games">Play games</a><a class="btn" href="#music">Music</a><a class="btn" href="#proxy">Open proxy</a></div>
+</div>
+</section>
+
+<section class="view" id="v-games" hidden>
+<h1>Games</h1>
+<p class="sub">Pick a game and play right here. You can also save links to other games.</p>
+<div class="gtabs" id="gtabs">
+<button data-g="snake" aria-pressed="true">Snake</button><button data-g="2048" aria-pressed="false">2048</button><button data-g="hop" aria-pressed="false">Sleigh Hop</button>
+</div>
+<div class="panel gpanel" id="gp-snake">
+<div class="row"><strong>Snake</strong><span class="note">Score: <span id="score">0</span></span></div>
+<canvas class="g" id="snake" width="320" height="320" aria-label="Snake game board"></canvas>
+<div class="row"><button class="primary" id="snakeBtn">Start</button><span class="note">Use the arrow keys or the buttons.</span></div>
+<div class="pad" aria-label="Snake controls"><button class="u" data-k="ArrowUp" aria-label="Up">↑</button><button class="l" data-k="ArrowLeft" aria-label="Left">←</button><button class="d" data-k="ArrowDown" aria-label="Down">↓</button><button class="r" data-k="ArrowRight" aria-label="Right">→</button></div>
+</div>
+<div class="panel gpanel" id="gp-2048" hidden>
+<div class="row"><strong>2048</strong><span class="note">Score: <span id="s2048">0</span></span></div>
+<div class="board" id="g2048" aria-label="2048 board"></div>
+<div class="row"><button class="primary" id="n2048">New game</button><span class="note">Arrow keys or swipe. Join matching tiles.</span></div>
+</div>
+<div class="panel gpanel" id="gp-hop" hidden>
+<div class="row"><strong>Sleigh Hop</strong><span class="note">Score: <span id="sHop">0</span></span></div>
+<canvas class="g" id="hop" width="320" height="420" aria-label="Sleigh Hop game board"></canvas>
+<div class="row"><button class="primary" id="hopBtn">Start</button><span class="note">Tap the board, click, or press Space to fly.</span></div>
+</div>
+<h2>Your game links</h2>
+<form class="row" id="gameForm">
+<input type="text" id="gName" placeholder="Game name" required aria-label="Game name">
+<input type="url" id="gUrl" placeholder="https://…" required aria-label="Game address">
+<button class="primary">Add game</button>
+</form>
+<div class="games" id="gameList"></div>
+<p class="note" id="gameEmpty">No saved games yet. Add a name and address above.</p>
+</section>
+
+<section class="view" id="v-proxy" hidden>
+<h1>Proxy</h1>
+<div id="pBox" hidden>
+<p class="sub">Powered by Scramjet. Use the address bar inside each tab. Open more tabs with +.</p>
+<div class="ptabs" id="ptabs"></div>
+<p class="note" id="pMsg" role="status"></p>
+<div id="frames"></div>
+</div>
+<div class="panel" id="pDown" hidden><strong>The proxy runs on your Evergreen server.</strong><br>This page can’t reach it here. Open Evergreen from your own site, where Scramjet is running, to browse.</div>
+</section>
+
+<section class="view" id="v-music" hidden>
+<h1>Music</h1>
+<p class="sub">Add audio files from your device and play them in order. Files stay on your device and aren’t uploaded.</p>
+<div class="row"><label class="btn primary" for="mFiles">Add songs</label><input type="file" id="mFiles" accept="audio/*" multiple hidden></div>
+<audio id="player" controls></audio>
+<ul class="list" id="tracks"></ul>
+<p class="note" id="mEmpty">Your queue is empty. Add songs to start listening.</p>
+</section>
+
+<section class="view" id="v-movies" hidden>
+<h1>Movies</h1>
+<div class="panel empty"><strong>Movies are on the way.</strong><br>This tab is reserved for a movie library. Nothing to watch yet.</div>
+</section>
+
+<section class="view" id="v-prefs" hidden>
+<h1>Settings</h1>
+<p class="sub">Changes save automatically in this browser.</p>
+<div class="field"><label for="sName">Your name</label><input type="text" id="sName" placeholder="Shown on the home screen" autocomplete="off"></div>
+<div class="field"><label for="sTheme">Theme</label>
+<select id="sTheme"><option value="dark">Pine (dark)</option><option value="light">Snow (light)</option><option value="auto">Match my device</option></select></div>
+<div class="field"><span class="lab">Accent color</span>
+<div class="swatches" id="sAccent">
+<button data-c="" aria-label="Cranberry" style="background:var(--accent)"></button>
+<button data-c="#2fbf71" aria-label="Holly" style="background:#2fbf71"></button>
+<button data-c="#3b9cf0" aria-label="Ice" style="background:#3b9cf0"></button>
+<button data-c="#f0a23b" aria-label="Amber" style="background:#f0a23b"></button>
+</div></div>
+<div class="field"><label for="sClock">Clock</label>
+<select id="sClock"><option value="12">12-hour</option><option value="24">24-hour</option></select></div>
+<button id="sReset">Reset all settings</button>
+</section>
+
+</main>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const views=['home','games','proxy','music','movies','prefs'];
+const cur=()=>{const h=location.hash.slice(1);return views.includes(h)?h:'home'};
+function show(){const h=cur();
+$$('.view').forEach(v=>v.hidden=v.id!=='v-'+h);
+$$('.rail a').forEach(a=>a.setAttribute('aria-current',a.dataset.v===h?'page':'false'));
+if(h==='proxy')openProxy()}
+addEventListener('hashchange',show);
+
+/* settings */
+const def={theme:'dark',accent:'',clock:'12',name:''};
+const cfg=Object.assign({},def,store.get('evergreen-cfg',{}));
+function apply(){const r=document.documentElement;
+if(cfg.theme==='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',cfg.theme);
+if(cfg.accent)r.style.setProperty('--accent',cfg.accent);else r.style.removeProperty('--accent');
+$$('#sAccent button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===cfg.accent));
+$('#sTheme').value=cfg.theme;$('#sClock').value=cfg.clock;$('#sName').value=cfg.name;tick();dispatchEvent(new Event('themechange'))}
+function save(){store.set('evergreen-cfg',cfg);apply()}
+$('#sTheme').onchange=e=>{cfg.theme=e.target.value;save()};
+$('#sAccent').onclick=e=>{const b=e.target.closest('button');if(b){cfg.accent=b.dataset.c;save()}};
+$('#sClock').onchange=e=>{cfg.clock=e.target.value;save()};
+$('#sName').oninput=e=>{cfg.name=e.target.value.trim().slice(0,24);store.set('evergreen-cfg',cfg);tick()};
+$('#sReset').onclick=()=>{Object.assign(cfg,def);save()};
+
+/* home: clock, countdown, search */
+function tick(){const d=new Date(),h24=cfg.clock==='24';let h=d.getHours();const m=String(d.getMinutes()).padStart(2,'0');let suf='';
+if(h24)h=String(h).padStart(2,'0');else{suf=h<12?'AM':'PM';h=h%12||12}
+$('#clock').textContent=h+':'+m;$('#ampm').textContent=suf;
+$('#date').textContent=d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
+const hr=d.getHours(),g=hr<5?'Still up':hr<12?'Good morning':hr<18?'Good afternoon':'Good evening';
+$('#greet').textContent=cfg.name?g+', '+cfg.name:g;
+const t0=new Date(d.getFullYear(),d.getMonth(),d.getDate());let x=new Date(d.getFullYear(),11,25);
+if(x<t0)x=new Date(d.getFullYear()+1,11,25);
+const n=Math.round((x-t0)/864e5);
+$('#xmas').textContent=n===0?'Merry Christmas!':n===1?'1 day until Christmas':n+' days until Christmas'}
+setInterval(tick,1000);
+
+/* proxy: each tab opens the Scramjet app that runs on this same site */
+let live=null;
+async function isLive(){if(live!==null)return live;
+try{const r=await fetch('/sj.png');live=r.ok&&/image/.test(r.headers.get('content-type')||'')}catch(e){live=false}return live}
+const tabs=[];let act=-1,count=0;
+function drive(f,q){let n=0;const iv=setInterval(()=>{n++;
+try{const d=f.contentDocument;
+if(d&&d.readyState==='complete'){const i=d.querySelector('input[type=text],input[type=search],input:not([type]):not([type=hidden])');
+if(i){clearInterval(iv);i.focus();i.value=q;i.dispatchEvent(new Event('input',{bubbles:true}));
+if(i.form&&i.form.requestSubmit)i.form.requestSubmit();else i.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',keyCode:13,bubbles:true}));return}}}catch(e){}
+if(n>50){clearInterval(iv);$('#pMsg').textContent='Couldn’t fill in the address bar for you. Type it into the tab.'}},150)}
+function mk(q){const f=document.createElement('iframe');f.className='pf';f.title='Scramjet proxy';f.src='/';
+$('#frames').appendChild(f);tabs.push({f,title:'Tab '+(++count)});act=tabs.length-1;rt();if(q)drive(f,q)}
+function rt(){const bar=$('#ptabs');bar.textContent='';
+tabs.forEach((t,i)=>{const w=document.createElement('div');w.className='ptab';w.setAttribute('aria-current',i===act);
+const b=document.createElement('button');b.textContent=t.title;b.onclick=()=>{act=i;rt()};
+const x=document.createElement('button');x.textContent='×';x.setAttribute('aria-label','Close tab');
+x.onclick=()=>{t.f.remove();tabs.splice(i,1);if(!tabs.length)mk();else{act=Math.min(act,tabs.length-1);rt()}};
+w.append(b,x);bar.appendChild(w)});
+const n=document.createElement('button');n.textContent='+';n.setAttribute('aria-label','New tab');n.onclick=()=>mk();bar.appendChild(n);
+tabs.forEach((t,i)=>t.f.hidden=i!==act)}
+let pendingQ='';
+async function openProxy(){const ok=await isLive();$('#pBox').hidden=!ok;$('#pDown').hidden=ok;
+if(!ok){pendingQ='';return}
+$('#pMsg').textContent='';
+if(!tabs.length)mk(pendingQ);else if(pendingQ)mk(pendingQ);
+pendingQ=''}
+$('#homeSearch').onsubmit=async e=>{e.preventDefault();pendingQ=$('#hQ').value.trim();
+if(!(await isLive())){$('#hMsg').textContent='The proxy only runs on your Evergreen server, not on this page.';pendingQ='';return}
+$('#hMsg').textContent='';$('#hQ').value='';
+if(location.hash==='#proxy')openProxy();else location.hash='#proxy'};
+
+/* games: tabs and keys */
+let curGame='snake';const keys={};
+$('#gtabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;curGame=b.dataset.g;
+$$('#gtabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+$$('.gpanel').forEach(p=>p.hidden=p.id!=='gp-'+curGame);dispatchEvent(new Event('gamestop'))};
+addEventListener('keydown',e=>{if($('#v-games').hidden||/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;
+if(keys[curGame]&&keys[curGame](e))e.preventDefault()});
+addEventListener('hashchange',()=>{if(cur()!=='games')dispatchEvent(new Event('gamestop'))});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)dispatchEvent(new Event('gamestop'))});
+
+/* games: saved links */
+let games=store.get('evergreen-games',[]);
+function renderGames(){const l=$('#gameList');l.textContent='';
+games.forEach((g,i)=>{const w=document.createElement('div');
+const a=document.createElement('a');a.className='tile';a.href=g.url;a.target='_blank';a.rel='noopener';a.textContent=g.name;
+const s=document.createElement('small');s.textContent='Opens in a new tab';a.appendChild(s);
+const x=document.createElement('button');x.textContent='Remove';x.style.marginTop='8px';x.onclick=()=>{games.splice(i,1);store.set('evergreen-games',games);renderGames()};
+w.append(a,x);l.appendChild(w)});
+$('#gameEmpty').hidden=games.length>0}
+$('#gameForm').onsubmit=e=>{e.preventDefault();const url=$('#gUrl').value.trim();
+if(!/^https?:\/\//i.test(url))return;
+games.push({name:$('#gName').value.trim(),url});store.set('evergreen-games',games);e.target.reset();renderGames()};
+renderGames();
+
+/* snake */
+(function(){const c=$('#snake'),x=c.getContext('2d'),N=16,S=c.width/N;let s,d,nd,f,t,run=false,score=0;
+function food(){let p;do{p={x:Math.random()*N|0,y:Math.random()*N|0}}while(s.some(q=>q.x===p.x&&q.y===p.y));return p}
+function reset(){s=[{x:8,y:8},{x:7,y:8}];d=nd={x:1,y:0};f=food();score=0;$('#score').textContent=0}
+function draw(){x.fillStyle=css('--bg');x.fillRect(0,0,c.width,c.height);
+x.fillStyle=css('--accent');x.beginPath();x.arc(f.x*S+S/2,f.y*S+S/2,S/2-3,0,7);x.fill();
+s.forEach((q,i)=>{x.fillStyle=i?css('--text'):css('--gold');x.fillRect(q.x*S+1,q.y*S+1,S-2,S-2)})}
+function stop(){if(!run)return;run=false;clearInterval(t);$('#snakeBtn').textContent='Play again'}
+function step(){d=nd;const h={x:(s[0].x+d.x+N)%N,y:(s[0].y+d.y+N)%N};
+if(s.some(q=>q.x===h.x&&q.y===h.y)){stop();return}
+s.unshift(h);if(h.x===f.x&&h.y===f.y){score++;$('#score').textContent=score;f=food()}else s.pop();draw()}
+function start(){reset();run=true;clearInterval(t);t=setInterval(step,110);$('#snakeBtn').textContent='Restart';draw()}
+const dirs={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]};
+function turn(k){const v=dirs[k];if(v&&(v[0]!==-d.x||v[1]!==-d.y))nd={x:v[0],y:v[1]}}
+$('#snakeBtn').onclick=start;
+$$('.pad button').forEach(b=>b.onclick=()=>turn(b.dataset.k));
+keys.snake=e=>{if(run&&dirs[e.key]){turn(e.key);return true}};
+addEventListener('gamestop',stop);reset();draw()})();
+
+/* 2048 */
+(function(){const el=$('#g2048');let b,sc;
+function add(){const e=[];b.forEach((v,i)=>v||e.push(i));if(e.length)b[e[Math.random()*e.length|0]]=Math.random()<.9?2:4}
+function draw(){el.textContent='';b.forEach(v=>{const d=document.createElement('div');d.className='cell';d.textContent=v||'';
+const n=v?Math.min(Math.log2(v),11):0;d.style.setProperty('--n',n);if(n>=7)d.dataset.hi=1;el.appendChild(d)});$('#s2048').textContent=sc}
+function init(){b=Array(16).fill(0);sc=0;add();add();draw()}
+function slide(a){a=a.filter(Boolean);for(let i=0;i<a.length-1;i++)if(a[i]===a[i+1]){a[i]*=2;sc+=a[i];a.splice(i+1,1)}while(a.length<4)a.push(0);return a}
+function move(m){const old=b.join();
+for(let i=0;i<4;i++){const idx=[0,1,2,3].map(j=>m<2?i*4+j:j*4+i);let l=idx.map(k=>b[k]);
+if(m%2)l.reverse();l=slide(l);if(m%2)l.reverse();idx.forEach((k,j)=>b[k]=l[j])}
+if(b.join()!==old){add();draw()}}
+keys['2048']=e=>{const m={ArrowLeft:0,ArrowRight:1,ArrowUp:2,ArrowDown:3}[e.key];if(m===undefined)return;move(m);return true};
+let sx,sy;el.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY});
+el.addEventListener('pointerup',e=>{const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.max(Math.abs(dx),Math.abs(dy))<24)return;
+move(Math.abs(dx)>Math.abs(dy)?(dx<0?0:1):(dy<0?2:3))});
+$('#n2048').onclick=init;init()})();
+
+/* sleigh hop */
+(function(){const c=$('#hop'),x=c.getContext('2d'),W=c.width,H=c.height;let y,v,pipes,f,score,run=false,raf;
+function reset(){y=H/2;v=0;pipes=[];f=0;score=0;$('#sHop').textContent=0}
+function bar(px,py,h){x.fillStyle=css('--accent');x.fillRect(px,py,40,h);x.fillStyle='#fff';
+for(let k=0;k<h;k+=18)x.fillRect(px,py+k+4,40,7)}
+function draw(){x.fillStyle=css('--bg');x.fillRect(0,0,W,H);
+pipes.forEach(p=>{bar(p.x,0,p.g);bar(p.x,p.g+110,H-p.g-110)});
+x.fillStyle=css('--gold');x.beginPath();x.arc(60,y,10,0,7);x.fill();x.strokeStyle=css('--ink');x.lineWidth=3;x.stroke()}
+function stop(){if(!run)return;run=false;cancelAnimationFrame(raf);$('#hopBtn').textContent='Play again'}
+function loop(){if(!run)return;f++;v+=.28;y+=v;
+if(f%90===0)pipes.push({x:W,g:60+Math.random()*(H-230)});
+pipes.forEach(p=>p.x-=2);if(pipes.length&&pipes[0].x<-50)pipes.shift();
+pipes.forEach(p=>{if(!p.s&&p.x+40<50){p.s=1;score++;$('#sHop').textContent=score}
+if(70>p.x&&50<p.x+40&&(y-10<p.g||y+10>p.g+110))run=false});
+if(y>H||y<0)run=false;draw();
+if(run)raf=requestAnimationFrame(loop);else $('#hopBtn').textContent='Play again'}
+function start(){reset();run=true;$('#hopBtn').textContent='Restart';cancelAnimationFrame(raf);loop()}
+function flap(){if(!run){start();return}v=-5}
+c.onpointerdown=flap;$('#hopBtn').onclick=start;
+keys.hop=e=>{if(e.key===' '||e.key==='ArrowUp'){flap();return true}};
+addEventListener('gamestop',stop);reset();draw()})();
+
+/* music */
+(function(){const p=$('#player'),ul=$('#tracks');let q=[],now=-1;
+function render(){ul.textContent='';q.forEach((t,i)=>{const li=document.createElement('li'),b=document.createElement('button');
+b.textContent=t.name;b.setAttribute('aria-current',i===now);b.onclick=()=>play(i);li.appendChild(b);ul.appendChild(li)});
+$('#mEmpty').hidden=q.length>0}
+function play(i){now=i;p.src=q[i].url;p.play().catch(()=>{});render()}
+$('#mFiles').onchange=e=>{const had=q.length;[...e.target.files].forEach(f=>q.push({name:f.name.replace(/\.[^.]+$/,''),url:URL.createObjectURL(f)}));
+e.target.value='';render();if(!had&&q.length)play(0)};
+p.onended=()=>{if(now+1<q.length)play(now+1)};render()})();
+
+/* snowfall on the home screen */
+(function(){const c=$('#snow'),x=c.getContext('2d');let fl=[],raf,on=false,col='#fff';
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+function size(){c.width=innerWidth;c.height=innerHeight;fl=Array.from({length:90},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:1+Math.random()*3,s:.4+Math.random()*1.2,d:Math.random()*6}))}
+function frame(){if(!on)return;x.clearRect(0,0,c.width,c.height);x.fillStyle=col;
+fl.forEach(f=>{f.y+=f.s;f.x+=Math.sin(f.d+=.01)*.4;if(f.y>c.height+5){f.y=-5;f.x=Math.random()*c.width}x.beginPath();x.arc(f.x,f.y,f.r,0,7);x.fill()});
+raf=requestAnimationFrame(frame)}
+function sync(){col=css('--snow').trim()||'#fff';const want=cur()==='home'&&!calm.matches&&!document.hidden;
+if(want&&!on){on=true;size();frame()}else if(!want&&on){on=false;cancelAnimationFrame(raf);x.clearRect(0,0,c.width,c.height)}}
+addEventListener('hashchange',sync);addEventListener('themechange',sync);document.addEventListener('visibilitychange',sync);
+addEventListener('resize',()=>{if(on)size()});window.syncSnow=sync})();
+
+apply();show();window.syncSnow&&window.syncSnow();
+</script>
+</body>
+</html>
